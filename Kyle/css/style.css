@@ -1,0 +1,235 @@
+/* ===================================
+   Reset & Base Styles
+   =================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #000000;
+    background: linear-gradient(135deg, #000be3 0%, #000000 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* LAYOUT CONTAINER */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR NAVIGATION */
+.sidebar {
+    width: 200px;
+    background-color: #41b9ff;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #000;
+    padding: 10px 15px;
+    display: block;
+    margin: 70px 0;
+    border-radius: 20px;
+    transition: all 0.9s ease; /* smooth animation */
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 200px;
+    background-color: #f0f0f0;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    overflow-y: auto;
+
+    z-index: 1000; /* make sure it’s on top of other content */
+}   
+
+/* Hover effect */
+.sidebar a:hover {
+    transform: translateX(5px); /* moves link slightly to the right */
+    box-shadow: 2px 2px 8px rgba(255, 253, 253, 0.2);
+}
+
+/* Active / selected page effect */
+.sidebar a.active {
+    transform: translateX(10px); /* floats out more */
+    box-shadow: 4px 4px 12px rgba(3, 152, 238, 0.3);
+    background-color: #0517a1;
+    color: rgb(0, 239, 248);
+    font-weight: bold;
+}
+.sidebar a {
+    font-size: 30px;       /* bigger text */
+    font-weight: bold;     /* make it bold */
+    font-family: 'Verdana', sans-serif; /* change font */
+}
+
+/* MAIN CONTENT */
+.content {
+    flex: 1;
+    padding: 40px;
+    text-align: center;
+}
+
+main {
+    padding: 40px;
+}
+
+h1 {
+    color: #000000;
+    margin-bottom: 25px;
+    font-size: 5rem;
+    text-align: center;
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* ===================================
+   Images
+   =================================== */
+img {
+    display: block;
+    max-width: 20%;
+    height: 10%auto;
+    padding: 0px;                  /* space inside frame */
+    background-color: #ffffff;      /* inner frame color */
+    border: 10px solid #31405c;      /* outer frame */
+    border-radius: 15px;
+    margin: 15px auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* ===================================
+   Text Content
+   =================================== */
+
+p {
+    margin: 5px 0;
+    font-size: 1.1rem;
+    color: #e6e6e6;
+    text-align: center;
+}
+.center-text {
+    text-align: center;
+    max-width: 600px;   /* controls how wide the paragraph is */
+    margin: 20px auto;  /* centers the paragraph box */
+    line-height: 1.6;   /* improves readability */
+}
+/* ===================================
+   Links
+   =================================== */
+
+a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* ===================================
+   Media Elements
+   =================================== */
+
+audio,
+video {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 500px;
+    margin: 25px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+audio {
+    height: 50px;
+}
+
+/* ===================================
+   Footer
+   =================================== */
+
+footer {
+    background: #2c3e50;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        margin: 0 3px;
+        font-size: 0.9rem;
+    }
+
+    p {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    audio,
+    video {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    nav a {
+        display: block;
+        margin: 5px 0;
+    }
+}
+.social-links a {
+    display: block;      /* makes each link go to new line */
+    margin: 8px 0;       /* space between them */
+    text-decoration: none;
+}
